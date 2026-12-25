@@ -384,37 +384,3 @@ A result may contain only the current solution when no admissible transition
 was found. `path_feasible` reports the stored diagnostics, not global
 optimality or a guarantee of progress. There is no target or required path
 endpoint.
-
-## Internals and research verification
-
-The public `ipbcga.minimize` creates the fixed `IPBCGA` algorithm internally.
-There is no need to instantiate generic GA components. The lower-level
-driver remains available separately at `ipbcga.optimize.minimize` for
-engine testing and research development.
-
-- [Integration architecture and remaining verification](docs/integration.md)
-- [Original main-call migration](docs/main_call.md)
-- [Directed sorting and transition constraints](docs/step_constraints.md)
-- [Unified survival and association](docs/survival.md)
-- [Anchor-first parent selection](docs/selection.md)
-- [Variation operator contracts](docs/variation.md)
-- [Public API and initialization](docs/public_api.md)
-
-This is an end-to-end runnable preview, not a validated reproduction of
-published numerical results. Random streams differ from the historical
-pymoo/global random generators; exact historical parameter/edge-case parity,
-ranking interpretations, and reproducibility against original application
-fixtures remain to be verified. Duplicate elimination, caching, mixed-variable
-or general-integer/permutation encodings, and specialized repair are not
-provided as automatic features. No convergence or global optimality claim is
-made.
-
-## Licensing and attribution
-
-No pymoo implementation is copied or imported. The interface was informed by
-the original research scripts and pymoo's documented interfaces. Before a
-public GitHub release, the project owners must confirm authorship, copyright
-ownership, the chosen license, and publication rights for the research
-implementation and any third-party components. The dissertation citation is
-based on its title page; a persistent public dissertation link or DOI can
-be added when verified. The preview does not assign a license.
