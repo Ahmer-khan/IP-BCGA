@@ -4,14 +4,9 @@
 
 IP-BCGA solves Innovation Path Problems (IPP) by searching for an ordered
 sequence of intermediate solutions starting at a feasible current design.
-It transforms a user-defined optimization problem into a bi-objective IP
-problem and uses the research-specific directed ranking, anchor association,
-parent selection and survival operators.
-
-The package does not depend on pymoo. NumPy is the only runtime dependency.
-The complete standalone execution pipeline is implemented; numerical and
-scientific equivalence with the original research implementation has not yet
-been established. No target solution or target evaluator is required.
+It transforms a user-defined optimization problem into an IP 
+problem and solves for the Innovation Path. Where No target solution 
+or target evaluator is required.
 
 ## Citation
 
@@ -155,17 +150,6 @@ z_normalized = np.zeros_like(z)
 F_ASF = np.max((F_normalized - z_normalized) / w, axis=1)
 ```
 
-In particular, the normalized aspiration is the zero vector, whatever the
-original aspiration values were. No ideal/nadir bounds are required, weight
-values are not renormalized, and normalized objective values are not clipped
-to [0,1]. If a current objective equals its aspiration, use the largest
-absolute gap from that aspiration in the first evaluated population for
-that coordinate. If all those gaps are zero, use one original objective
-unit and emit a warning. Scale fitting occurs once from the initialization
-batch, without extra optimization evaluations; subsequent evaluations
-retain the same scales. Original objective vectors are always retained in
-`res.F_ori`. Single-objective problems use their original objective directly.
-
 Choose a sufficiently low aspiration for minimization to avoid zero ASF
 where the relative directed-domination denominator is required. An explicit
 positive `performance_scale` provides the documented zero-denominator
@@ -263,14 +247,7 @@ variation. See [customizable genetic operators](docs/variation.md).
 ## Parent selection
 
 The first parent is an alpha-weighted anchor. Sample up to `pressure`
-distinct other population members without replacement (default 5).
-Retain only those with minimum rank in the tournament; if several remain,
-prefer the smallest nonnegative association difference from the first
-parent's anchor. Within that association choose the smallest association
-SCV. If all remaining candidates are associated with earlier anchors,
-choose the greatest association SCV across the minimum-rank subset.
-Association SCV is the signed IP distance difference from a candidate's
-**own assigned anchor**, not a step-constraint violation. See
+distinct other population members without replacement (default 5). See
 [selection](docs/selection.md).
 
 ## Termination and options
