@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use IP-BCGA in your research, please cite the dissertation below."
+title: "IP-BCGA"
+type: software
+authors:
+  - family-names: Khan
+    given-names: Ahmer
+version: "0.2.0"
+preferred-citation:
+  type: thesis
+  authors:
+    - family-names: Khan
+      given-names: Ahmer
+  title: "Innovation Path: Nature-Inspired Optimization for Transitional Evolution"
+  year: 2026
+  thesis-type: "PhD"
+  institution:
+    name: "Michigan State University"
