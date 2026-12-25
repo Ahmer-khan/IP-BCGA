@@ -161,7 +161,7 @@ For inspecting the transformation only, `InnovationPathProblem` is separately
 available:
 
 ```python
-from ipbcga import InnovationPathProblem
+from IPBCGA import InnovationPathProblem
 
 ip_problem = InnovationPathProblem(
     problem, current=np.zeros(problem.n_var),
@@ -189,7 +189,7 @@ transition metric. Here `f_a` and `f_p` are the two IP objective vectors;
 Two built-in examples are included:
 
 ```python
-from ipbcga import MinimumRadialProgress, MinimumDecisionDistance
+from IPBCGA import MinimumRadialProgress, MinimumDecisionDistance
 
 rules = MinimumRadialProgress(0.1)     # G1: minimum radial progress
 rules = MinimumDecisionDistance(0.1)  # G2: minimum raw decision distance
@@ -233,7 +233,7 @@ Both initializers insert the current solution at row zero. The original
 continuous sampling formula is preserved; discrete initialization is an
 extension of that supplied formula to binary problems.
 
-All four variation operators are importable from `ipbcga`. Override either
+All four variation operators are importable from `IPBCGA`. Override either
 or both independently using `crossover=...` and `mutation=...` in
 `minimize`. Functions and callable objects are supported, with shape and
 variable-domain validation and a provided seeded random generator.
