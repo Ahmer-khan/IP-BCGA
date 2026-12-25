@@ -51,7 +51,7 @@ python examples/binary_path.py
 
 ```python
 import numpy as np
-from ipbcga import Problem, MinimumRadialProgress, Termination, minimize
+from IPBCGA import Problem, MinimumRadialProgress, Termination, minimize
 
 # Provide your own application's objective evaluator and constraints.
 # The small numerical problem below is only an illustrative example.
